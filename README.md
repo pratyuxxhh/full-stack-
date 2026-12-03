@@ -29,7 +29,7 @@ Copy `server/.env.example` to `server/.env` and provide environment-specific val
 ```env
 PORT=5000
 NODE_ENV=development
-MONGODB_URI=mongodb://127.0.0.1:27017/mydiary
+MONGODB_URI=mongodb://127.0.0.1:27017/nimeshkidiary
 SESSION_SECRET=replace-with-a-long-random-secret
 CLIENT_ORIGIN=http://localhost:5173
 COOKIE_SECURE=false
@@ -40,15 +40,29 @@ COOKIE_SECURE=false
 - Rotate any previously exposed MongoDB URI credentials from the legacy `application.properties` before production cutover.
 - In production (`NODE_ENV=production`), serve over HTTPS with `COOKIE_SECURE=true` and a `SESSION_SECRET` of at least 32 characters.
 
-## Running Locally
+## Running Locally (Windows CMD)
 
-```bash
-# Install dependencies
+1. Make sure Node.js 20+ is installed and MongoDB is running locally, or update `MONGODB_URI` in `server\.env` to point to a running MongoDB instance.
+2. Open Command Prompt in the project root (the folder containing `package.json`).
+3. Copy the example configuration once, then edit `server\.env` if needed. Do not overwrite an existing `server\.env` that contains your settings:
+
+```cmd
+copy server\.env.example server\.env
+```
+
+4. Install dependencies:
+
+```cmd
 npm run install:all
+```
 
-# Start Express API (port 5000) and Vite React client (port 5173)
+5. Start the API and React development server:
+
+```cmd
 npm run dev
 ```
+
+Open the app at <http://localhost:5173>. The Express API runs at <http://localhost:5000>. Press `Ctrl+C` in Command Prompt to stop the development servers.
 
 ## Running Tests & Production Build
 
